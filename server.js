@@ -1,33 +1,42 @@
-const express = require('express');
+const express=require("express");
+const cors = require("cors");  
 
-const dotenv = require('dotenv');
-const cors = require('cors');
+// creation d'instance 
 
-const connectDB = require('./config/connectDB');
-const userRoutes = require('./routes/user');
-
-dotenv.config();
-
-const app = express();
-
+const app =express();
+  
+// appel cors
 app.use(cors());
+app.options(/.*/, cors());
 app.use(express.json());
-
-// Connexion DB
-connectDB();
-
-// Routes
-app.use('/api/user', userRoutes);
-app.use('/api/food', require('./routes/food'));
-
-// Route test
-app.get('/', (req, res) => {
-  res.send('API is running...');
-});
+require("dotenv").config();
 
 
-const PORT = process.env.PORT || 6600;
-// Démarrage du serveur 
-app.listen(PORT,error=>{
-error? console.error("Server failed to start", error) : console.log(`Server is running on port ${PORT}`);
-});
+// connect db 
+
+
+
+const connectDB=require("./config/connectDB")
+connectDB(); 
+
+// create routes 
+
+
+app.use("/api/user",require("./routes/user"))
+app.use("/api/food",require("./routes/food"))
+
+
+
+
+// create port
+
+const PORT=process.env.PORT || 6600
+
+
+// create server
+
+
+app.listen(PORT,error => {
+    error ? console.error(`fail to connect, ${error}`) :
+    console.log (`server is running at ${PORT}`)
+})
